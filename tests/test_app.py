@@ -56,3 +56,17 @@ def test_cached_dataset_is_float32(tmp_path_factory):
     ds = data.make_dataset(df[df.split == "train"], t["images"], 32, 8, training=True, cache=True)
     x, _ = next(iter(ds))
     assert x.dtype == tf.float32 and float(tf.reduce_max(x)) > 1.0
+
+
+def test_app_metrics_without_macro_f1(monkeypatch, tmp_path, tmp_path_factory):
+    import json
+    import shutil
+    t = trained_cnn(tmp_path_factory)
+    root = tmp_path / "models"
+    root.mkdir()
+    shutil.copytree(t["model_dir"], root / "cnn")
+    mdir = root / "cnn" / "eval_test"
+    mdir.mkdir(exist_ok=True)
+    (mdir / "metrics.json").write_text(json.dumps({"accuracy": 0.9}))
+    at = _run(monkeypatch, root)
+    assert not at.exception

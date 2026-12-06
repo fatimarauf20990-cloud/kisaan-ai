@@ -4,6 +4,14 @@ Crop-leaf disease classifier for 52 classes (12 crops, healthy and diseased) fro
 with a Streamlit app. NUST BS AI course project.
 Authors: Muhammad Hassan, Fatima Rauf.
 
+## Quick start (Windows)
+
+1. Download or clone this repository (with the trained models in `outputs/models/`).
+2. Double-click `run_kisaan.bat`.
+3. The first run creates a `.venv` and installs the packages (needs Python 3.10-3.14 and an internet connection; it
+   can take 5-10 minutes). Later runs start in seconds.
+4. The app opens in your browser automatically (usually http://localhost:8501). Close the window to stop it.
+
 RESULTS: to be filled after training (accuracy, macro-F1, top-3 accuracy, model comparison).
 
 ## Data-leakage finding
@@ -45,9 +53,11 @@ pip install -r requirements.txt
 ## Train on Colab (recommended)
 
 1. Open `notebooks/kisaan_ai_colab.ipynb` in Google Colab.
-2. `Runtime > Change runtime type > T4 GPU`, then `Runtime > Run all`. It downloads the data, trains both models,
+2. If Mendeley blocks the download from Colab (HTTP 403), download the dataset zip in your browser and upload it to
+   the top of your Google Drive (My Drive) as `plantcity_originals_test.zip`. The notebook looks for it there first.
+3. `Runtime > Change runtime type > T4 GPU`, then `Runtime > Run all`. It gets the data, trains both models,
    evaluates them and downloads `kisaan_outputs.zip`.
-3. Unzip it into your local `kisan.ai` folder so you get `outputs/models/cnn/`, `outputs/models/mobilenetv2/`
+4. Unzip it into your local `kisan.ai` folder so you get `outputs/models/cnn/`, `outputs/models/mobilenetv2/`
    and `data/splits/manifest.csv`.
 
 If you change anything in `src/kisaan/`, regenerate the notebook: `python tools/build_colab_notebook.py`

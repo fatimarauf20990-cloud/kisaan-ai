@@ -4,5 +4,14 @@ __pycache__/
 .pytest_cache/
 data/raw/
 data/images/
-outputs/
 *.zip
+
+# outputs/ is ignored, except the trained models the app needs
+outputs/*
+!outputs/models/
+outputs/models/*
+!outputs/models/*/
+outputs/models/*/*
+!outputs/models/*/model.keras
+!outputs/models/*/model.weights.h5
+!outputs/models/*/config.json
