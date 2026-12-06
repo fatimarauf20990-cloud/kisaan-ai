@@ -1,0 +1,214 @@
+{
+  "_meta": {
+    "status": "draft — must be reviewed by the project team before submission",
+    "source": "general descriptions; not expert-verified"
+  },
+  "apple__black_spot": {
+    "summary": "Dark or black spots on apple leaves. The dataset label does not name a specific cause, so the pathogen is not stated here.",
+    "type": "unspecified"
+  },
+  "apple__brown_spot": {
+    "summary": "Brown spots or patches on apple leaves, which may enlarge and merge. The dataset label does not name a specific cause, so none is stated here.",
+    "type": "unspecified"
+  },
+  "apple__healthy": {
+    "summary": "No disease symptoms were detected among the classes this model supports. This does not guarantee the plant is healthy.",
+    "type": "healthy"
+  },
+  "apricot__blight": {
+    "summary": "Blight is a general term for rapid browning and dying of leaf tissue. The label does not identify the specific cause, so none is stated here.",
+    "type": "unspecified"
+  },
+  "apricot__healthy": {
+    "summary": "No disease symptoms were detected among the classes this model supports. This does not guarantee the plant is healthy.",
+    "type": "healthy"
+  },
+  "apricot__shot_hole": {
+    "summary": "Shot hole describes small spots on leaves whose centres dry and fall out, leaving small round holes. It can have more than one cause, so the type is left unspecified here.",
+    "type": "unspecified"
+  },
+  "bean__fungal_leaf_disease": {
+    "summary": "A general label for leaf disease caused by fungi, usually seen as spots or patches on the leaves. The specific fungus is not identified by this label.",
+    "type": "fungal"
+  },
+  "bean__healthy": {
+    "summary": "No disease symptoms were detected among the classes this model supports. This does not guarantee the plant is healthy.",
+    "type": "healthy"
+  },
+  "bean__rust": {
+    "summary": "Rust is a fungal disease that produces small raised, rusty orange-brown pustules, often on the underside of leaves, with yellowing around them.",
+    "type": "fungal"
+  },
+  "bean__shot_hole": {
+    "summary": "Shot hole describes small spots on leaves whose centres dry and fall out, leaving small round holes. It can have more than one cause, so the type is left unspecified here.",
+    "type": "unspecified"
+  },
+  "cherry__brown_spot": {
+    "summary": "Brown spots on cherry leaves. The dataset label does not name a specific cause, so none is stated here.",
+    "type": "unspecified"
+  },
+  "cherry__healthy": {
+    "summary": "No disease symptoms were detected among the classes this model supports. This does not guarantee the plant is healthy.",
+    "type": "healthy"
+  },
+  "cherry__leaf_scorch": {
+    "summary": "Leaf scorch appears as browning and drying of leaf edges and tips, as if the leaf were burnt. It can be linked to several causes (infection or environmental stress), so the type is left unspecified.",
+    "type": "unspecified"
+  },
+  "cherry__purple_leaf_spot": {
+    "summary": "Purple or purplish-red spots on cherry leaves. The label does not name a specific cause, so none is stated here.",
+    "type": "unspecified"
+  },
+  "cherry__shot_hole": {
+    "summary": "Shot hole describes small spots on leaves whose centres dry and fall out, leaving small round holes. It can have more than one cause, so the type is left unspecified here.",
+    "type": "unspecified"
+  },
+  "fig__blight": {
+    "summary": "Blight is a general term for rapid browning and dying of leaf tissue. The label does not identify the specific cause, so none is stated here.",
+    "type": "unspecified"
+  },
+  "fig__brown_spot": {
+    "summary": "Brown spots on fig leaves. The dataset label does not name a specific cause, so none is stated here.",
+    "type": "unspecified"
+  },
+  "fig__healthy": {
+    "summary": "No disease symptoms were detected among the classes this model supports. This does not guarantee the plant is healthy.",
+    "type": "healthy"
+  },
+  "fig__rust": {
+    "summary": "Rust is a fungal disease that produces small rusty orange-brown pustules, often on the underside of leaves, with yellowing or browning of the leaf above.",
+    "type": "fungal"
+  },
+  "grape__anthracnose": {
+    "summary": "Anthracnose is a fungal disease that causes small dark spots on leaves, which may develop pale centres and dry out, sometimes leaving holes.",
+    "type": "fungal"
+  },
+  "grape__brown_spot": {
+    "summary": "Brown spots or patches on grape leaves. The dataset label does not name a specific cause, so none is stated here.",
+    "type": "unspecified"
+  },
+  "grape__downy_mildew": {
+    "summary": "Downy mildew is caused by a fungus-like organism (an oomycete). It typically shows as pale yellow, oily-looking patches on the upper leaf surface, with whitish downy growth underneath in humid conditions.",
+    "type": "fungal"
+  },
+  "grape__healthy": {
+    "summary": "No disease symptoms were detected among the classes this model supports. This does not guarantee the plant is healthy.",
+    "type": "healthy"
+  },
+  "grape__mites": {
+    "summary": "Damage from mites, tiny sap-feeding pests. Leaves may show fine stippling, bronzing, curling or distortion.",
+    "type": "pest"
+  },
+  "grape__powdery_mildew": {
+    "summary": "Powdery mildew is a fungal disease that appears as a white to grey powdery coating on leaf surfaces, sometimes with leaf distortion.",
+    "type": "fungal"
+  },
+  "grape__shot_hole": {
+    "summary": "Shot hole describes small spots on leaves whose centres dry and fall out, leaving small round holes. It can have more than one cause, so the type is left unspecified here.",
+    "type": "unspecified"
+  },
+  "loquat__healthy": {
+    "summary": "No disease symptoms were detected among the classes this model supports. This does not guarantee the plant is healthy.",
+    "type": "healthy"
+  },
+  "loquat__leaf_spot": {
+    "summary": "Spots on loquat leaves, often brownish with a darker margin. The dataset label does not name a specific cause, so none is stated here.",
+    "type": "unspecified"
+  },
+  "maize__fungal_leaf": {
+    "summary": "A general label for leaf disease of maize caused by fungi, usually seen as spots, streaks or patches on the leaves. The specific fungus is not identified by this label.",
+    "type": "fungal"
+  },
+  "maize__gray_leaf_spot": {
+    "summary": "Gray leaf spot is a fungal disease of maize that causes narrow, rectangular grey to tan lesions running parallel to the leaf veins.",
+    "type": "fungal"
+  },
+  "maize__healthy": {
+    "summary": "No disease symptoms were detected among the classes this model supports. This does not guarantee the plant is healthy.",
+    "type": "healthy"
+  },
+  "maize__holcus_leaf_spot": {
+    "summary": "Holcus leaf spot is generally described as a bacterial leaf spot of maize, causing small, water-soaked to pale or brownish spots with a darker edge, often on the leaf blade.",
+    "type": "bacterial"
+  },
+  "pear__black_spot": {
+    "summary": "Dark or black spots on pear leaves. The dataset label does not name a specific cause, so none is stated here.",
+    "type": "unspecified"
+  },
+  "pear__fire_blight": {
+    "summary": "Fire blight is a bacterial disease. Affected leaves and shoots turn brown to black and look scorched, and shoot tips often bend into a hooked shape.",
+    "type": "bacterial"
+  },
+  "pear__healthy": {
+    "summary": "No disease symptoms were detected among the classes this model supports. This does not guarantee the plant is healthy.",
+    "type": "healthy"
+  },
+  "persimmon__brown_spot": {
+    "summary": "Brown spots on persimmon leaves. The dataset label does not name a specific cause, so none is stated here.",
+    "type": "unspecified"
+  },
+  "tomato__bacterial_spot": {
+    "summary": "Bacterial spot is a bacterial disease causing small, dark, water-soaked spots on tomato leaves that may become brown with a yellow halo.",
+    "type": "bacterial"
+  },
+  "tomato__early_blight": {
+    "summary": "Early blight is a fungal disease that causes brown spots with concentric rings (a target-like pattern) on older tomato leaves, often with yellowing around them.",
+    "type": "fungal"
+  },
+  "tomato__fusarium_wilt": {
+    "summary": "Fusarium wilt is a soil-borne fungal disease. Leaves, often starting with the lower ones, yellow and wilt, and the plant may decline.",
+    "type": "fungal"
+  },
+  "tomato__healthy": {
+    "summary": "No disease symptoms were detected among the classes this model supports. This does not guarantee the plant is healthy.",
+    "type": "healthy"
+  },
+  "tomato__late_blight": {
+    "summary": "Late blight is caused by a fungus-like organism (an oomycete). It produces large, irregular, water-soaked greyish-green to brown patches on leaves that can spread quickly in cool, humid weather.",
+    "type": "fungal"
+  },
+  "tomato__leaf_curl": {
+    "summary": "Leaf curl shows as upward curling, crinkling and yellowing of leaves with stunted growth. It is commonly associated with viral infection, but the label does not confirm the specific cause.",
+    "type": "viral"
+  },
+  "tomato__leaf_miner": {
+    "summary": "Damage from leaf miner insect larvae, which tunnel inside the leaf and leave pale, winding trails or blotches.",
+    "type": "pest"
+  },
+  "tomato__leaf_mold": {
+    "summary": "Leaf mold is a fungal disease that typically causes pale yellow patches on the upper leaf surface, with olive-green to brownish mold growth on the underside.",
+    "type": "fungal"
+  },
+  "tomato__septoria_leaf_spot": {
+    "summary": "Septoria leaf spot is a fungal disease that causes many small, round spots with grey or white centres and dark borders, usually on lower leaves.",
+    "type": "fungal"
+  },
+  "tomato__spider_mites": {
+    "summary": "Damage from spider mites, tiny sap-feeding pests. Leaves show fine yellow stippling, may turn bronze or dry, and fine webbing can be present.",
+    "type": "pest"
+  },
+  "tomato__verticillium_wilt": {
+    "summary": "Verticillium wilt is a soil-borne fungal disease. Leaves yellow and wilt, often in V-shaped patches starting from the leaf edge, and the plant may decline.",
+    "type": "fungal"
+  },
+  "walnut__anthracnose": {
+    "summary": "Anthracnose is a fungal disease that causes dark brown to black spots on walnut leaves, which may merge and lead to early leaf drop.",
+    "type": "fungal"
+  },
+  "walnut__blotch": {
+    "summary": "Blotch describes large irregular blotches on leaves. The dataset label does not name a specific cause, so none is stated here.",
+    "type": "unspecified"
+  },
+  "walnut__healthy": {
+    "summary": "No disease symptoms were detected among the classes this model supports. This does not guarantee the plant is healthy.",
+    "type": "healthy"
+  },
+  "walnut__leaf_gall_mite": {
+    "summary": "Damage from gall mites, tiny pests that feed on leaves. They cause small blister-like or felt-like galls and patches on the leaf surface.",
+    "type": "pest"
+  },
+  "walnut__shot_hole": {
+    "summary": "Shot hole describes small spots on leaves whose centres dry and fall out, leaving small round holes. It can have more than one cause, so the type is left unspecified here.",
+    "type": "unspecified"
+  }
+}

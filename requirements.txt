@@ -1,0 +1,12 @@
+tensorflow==2.22.0
+numpy
+pandas
+pillow
+imagehash
+scikit-learn
+matplotlib
+streamlit
+pytest
+nbformat
+python-docx
+python-pptx
