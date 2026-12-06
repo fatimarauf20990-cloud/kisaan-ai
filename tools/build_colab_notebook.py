@@ -54,9 +54,10 @@ def run(module, *args):
     # live output (not captured); check=True raises CalledProcessError on failure, which stops Run all
     subprocess.run([sys.executable, "-m", module, *args], check=True)"""
 
-DOWNLOAD = f'''import os, time, urllib.request, urllib.error, zipfile
+DOWNLOAD = f'''import os, shutil, time, urllib.request, urllib.error, zipfile
 
 URL = "{ZIP_URL}"
+DRIVE_ZIP = "/content/drive/MyDrive/plantcity_originals_test.zip"  # edit if your zip is somewhere else in Drive
 DEST = "data/raw/plantcity_originals_test.zip"
 EXPECTED_IMAGES = 10667
 IMG_EXT = (".jpg", ".jpeg", ".png")
@@ -67,7 +68,7 @@ def zip_ok(path):
         with zipfile.ZipFile(path) as z:
             n = sum(1 for i in z.infolist() if i.filename.lower().endswith(IMG_EXT))
             return z.testzip() is None and n == EXPECTED_IMAGES, n
-    except zipfile.BadZipFile:
+    except Exception:  # BadZipFile, EOFError, zlib.error, OSError on truncated files
         return False, 0
 
 
@@ -89,6 +90,8 @@ def download(url, dest, retries=8, chunk=1 << 20):
         except urllib.error.HTTPError as e:
             if e.code == 416:  # already complete
                 return
+            if 400 <= e.code < 500:  # client error (e.g. 403 block): retrying will not help
+                raise RuntimeError(f"download refused: HTTP {{e.code}}")
             print(f"attempt {{attempt}} failed: {{e}}")
         except Exception as e:
             print(f"attempt {{attempt}} failed: {{e}}")
@@ -96,15 +99,46 @@ def download(url, dest, retries=8, chunk=1 << 20):
     raise RuntimeError("download failed after retries")
 
 
+os.makedirs(os.path.dirname(DEST), exist_ok=True)
+
+# 1. Already here and valid: nothing to do.
 ok, n = zip_ok(DEST) if os.path.exists(DEST) else (False, 0)
+
+# 2. On Colab, look for the zip in Google Drive.
 if not ok:
-    download(URL, DEST)
-    ok, n = zip_ok(DEST)
+    try:
+        from google.colab import drive
+    except ImportError:
+        drive = None  # not on Colab
+    if drive is not None:
+        try:
+            drive.mount("/content/drive")
+            if os.path.exists(DRIVE_ZIP):
+                shutil.copy(DRIVE_ZIP, DEST)
+                ok, n = zip_ok(DEST)
+                print("copied from Google Drive" if ok else "the file in Google Drive is not a valid PlantCity zip")
+            else:
+                print(f"{{DRIVE_ZIP}} not found in Google Drive")
+        except Exception as e:
+            print(f"Google Drive step skipped: {{e}}")
+
+# 3. Fall back to downloading from Mendeley (it may answer 403 on Colab).
+if not ok:
+    if os.path.exists(DEST) and not zip_ok(DEST)[0]:
+        os.remove(DEST)  # drop a bad Drive copy so the download starts clean
+    try:
+        download(URL, DEST)
+    except RuntimeError as e:
+        print(e)
+    ok, n = zip_ok(DEST) if os.path.exists(DEST) else (False, 0)
+
+# 4. Still not ok: clean up and tell the user what to do.
 if not ok:
     if os.path.exists(DEST):
         os.remove(DEST)  # do not leave a bad/partial file behind: a rerun would resume from it and fail again
-    raise RuntimeError(f"zip check failed (expected testzip() clean and {{EXPECTED_IMAGES}} images, got {{n}}); "
-                       "the file was deleted, rerun this cell to download again")
+    raise RuntimeError("Could not get the dataset zip. Mendeley may be blocking Colab (HTTP 403). "
+                       f"Download the zip in your own browser from {{URL}} , upload it to the top of "
+                       "My Drive (not inside a folder) named plantcity_originals_test.zip, then rerun this cell.")
 print(f"{{DEST}}: {{os.path.getsize(DEST) / 1e6:.0f}} MB, {{n}} images, valid={{ok}}")'''
 
 PREP = """run("kisaan.data_prep", "--zip", "data/raw/plantcity_originals_test.zip", "--images-dir", "data/images",
@@ -175,9 +209,12 @@ def build():
         text = f.read_text(encoding="utf-8")
         cells.append(new_code_cell(f"%%writefile {BASE}/src/kisaan/{f.name}\n{text}"))
     cells += [
-        new_markdown_cell("## 4. Download the dataset\nDownloads the 10,667 original PlantCity images from Mendeley Data "
-                          "(resumes and retries if the connection drops), then checks the zip is intact and has "
-                          "the expected number of images."),
+        new_markdown_cell("## 4. Download the dataset\nFirst looks for the zip in your Google Drive "
+                          "(`My Drive/plantcity_originals_test.zip`; Colab will ask you to allow Drive access). "
+                          "If it is not there, downloads the 10,667 original PlantCity images from Mendeley Data "
+                          "(resumes and retries if the connection drops). Mendeley may block Colab with a 403 error; "
+                          "if so, download the zip in your browser and upload it to My Drive. "
+                          "Either way, the zip is checked to be intact and to have the expected number of images."),
         new_code_cell(DOWNLOAD),
         new_markdown_cell("## 5. Prepare the data\nExtracts images, finds near-duplicates with perceptual hashing, and builds a "
                           "stratified 70/15/15 train/val/test split in which duplicate groups never cross splits."),

@@ -3,13 +3,16 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import streamlit as st
 from PIL import Image
 
 from kisaan import app_helpers as H
+import ui_style as T
 
 st.set_page_config(page_title="Kisaan AI", page_icon="🌿", layout="centered")
+st.markdown(T.style_tag(), unsafe_allow_html=True)
 
 
 @st.cache_resource(show_spinner="Loading model...")
@@ -32,21 +35,23 @@ with st.sidebar:
     if names:
         choice = st.selectbox("Model", names, index=H.default_model_index(names))
         s = H.model_summary(root / choice)
-        st.write(f"**Name:** {s['name']}")
-        st.write(f"**Image size:** {s['img_size']}")
+        items = [("Model", s["name"]), ("Image size", s["img_size"])]
         if s["threshold"] is not None:
-            st.write(f"**Confidence threshold:** {s['threshold']:.2f}")
+            items.append(("Confidence threshold", f"{s['threshold']:.2f}"))
         if s["test_accuracy"] is not None:
-            st.write(f"**Test accuracy:** {s['test_accuracy']:.1%}")
-            st.write(f"**Test macro-F1:** {s['test_macro_f1']:.3f}")
+            items.append(("Test accuracy", f"{s['test_accuracy']:.1%}"))
+        if s["test_macro_f1"] is not None:
+            items.append(("Test macro-F1", f"{s['test_macro_f1']:.3f}"))
+        st.markdown(T.metrics_html(items), unsafe_allow_html=True)
     else:
         choice = None
     with st.expander("Supported crops"):
         for crop, conds in H.crops_and_classes().items():
             st.markdown(f"**{crop}**: " + ", ".join(conds))
 
+st.markdown(T.hero_html("Seeing Crop Health Before It Spreads", "AI-assisted leaf health checks."),
+            unsafe_allow_html=True)
 st.title("Kisaan AI")
-st.subheader("Seeing Crop Health Before It Spreads")
 st.caption("Upload a photo of a crop leaf to get an AI-based guess of its condition. "
            "Results are indicative only.")
 
@@ -76,18 +81,17 @@ if source is not None:
         res = H.format_result(predictor.predict(image, top_k=3))
     if res["confident"]:
         badge = "Healthy" if res["is_healthy"] else "Diseased / affected"
-        (st.success if res["is_healthy"] else st.error)(f"**{res['label']}**  ·  {badge}")
-        st.write(f"Crop: **{res['crop']}**  ·  Confidence: **{res['confidence']:.1%}**")
-        st.subheader("Top 3")
+        kind = "healthy" if res["is_healthy"] else "diseased"
+        st.markdown(T.result_card_html(res["label"], kind, badge, res["crop"], res["confidence"]),
+                    unsafe_allow_html=True)
+        title = "Top 3"
     else:
         st.warning(res["message"])
-        st.subheader("Possible matches")
-    for t in res["top3"]:
-        st.write(f"{t['name']}: {t['probability']:.1%}")
-        st.progress(min(max(t["probability"], 0.0), 1.0))
+        title = "Possible matches"
+    st.markdown(T.matches_card_html(title, [(t["name"], t["probability"]) for t in res["top3"]]),
+                unsafe_allow_html=True)
     if res["confident"] and res["info"]:
-        st.subheader("General information (not a diagnosis)")
-        st.write(res["info"]["summary"])
-        st.caption(f"Type: {res['info']['type']}")
+        st.markdown(T.card_html("General information (not a diagnosis)", res["info"]["summary"],
+                                f"Type: {res['info']['type']}"), unsafe_allow_html=True)
 
 footer()
