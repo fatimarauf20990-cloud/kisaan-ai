@@ -6,6 +6,7 @@ data/raw/
 data/images/
 *.zip
 ~$*
+~WRL*.tmp
 
 # outputs/ is ignored, except the trained models the app needs and the result files the report uses
 outputs/*
