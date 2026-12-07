@@ -1,0 +1,31 @@
+cluster_id,filepath,raw_class,label
+0,Cherry Leaf Scorch/44.jpg,Cherry Leaf Scorch,cherry__leaf_scorch
+0,Cherry brown_spot/17.jpg,Cherry brown_spot,cherry__brown_spot
+1,Cherry Normal leaf/17.jpg,Cherry Normal leaf,cherry__healthy
+1,Cherry_shot hole disease/1.jpg,Cherry_shot hole disease,cherry__shot_hole
+2,Corn Fungal leaf/52.jpg,Corn Fungal leaf,maize__fungal_leaf
+2,Corn gray leaf spot/132.jpg,Corn gray leaf spot,maize__gray_leaf_spot
+3,Corn Normal leaf/103.jpg,Corn Normal leaf,maize__healthy
+3,Corn holcus_ leaf spot/35.jpg,Corn holcus_ leaf spot,maize__holcus_leaf_spot
+4,Corn gray leaf spot/8.jpg,Corn gray leaf spot,maize__gray_leaf_spot
+4,Corn gray leaf spot/9.jpg,Corn gray leaf spot,maize__gray_leaf_spot
+4,Corn holcus_ leaf spot/29.jpg,Corn holcus_ leaf spot,maize__holcus_leaf_spot
+5,Lokat Normal leaf/121.jpg,Lokat Normal leaf,loquat__healthy
+5,lokat Leaf_spot/82.jpg,lokat Leaf_spot,loquat__leaf_spot
+6,Lokat Normal leaf/123.jpg,Lokat Normal leaf,loquat__healthy
+6,lokat Leaf_spot/83.jpg,lokat Leaf_spot,loquat__leaf_spot
+7,tomato Fusarium Wilt/34.JPG,tomato Fusarium Wilt,tomato__fusarium_wilt
+7,tomato_septoria_leaf/tomato_243.jpg,tomato_septoria_leaf,tomato__septoria_leaf_spot
+8,tomato spider mites/IMG_3672.JPG,tomato spider mites,tomato__spider_mites
+8,tomato_leaf_mold/327.JPG,tomato_leaf_mold,tomato__leaf_mold
+8,tomato_leaf_mold/328.JPG,tomato_leaf_mold,tomato__leaf_mold
+9,tomato verticillium wilt/10.JPG,tomato verticillium wilt,tomato__verticillium_wilt
+9,tomato_late_blight/14.JPG,tomato_late_blight,tomato__late_blight
+10,tomato verticillium wilt/11.JPG,tomato verticillium wilt,tomato__verticillium_wilt
+10,tomato_late_blight/15.JPG,tomato_late_blight,tomato__late_blight
+11,tomato verticillium wilt/45.JPG,tomato verticillium wilt,tomato__verticillium_wilt
+11,tomato_late_blight/73.JPG,tomato_late_blight,tomato__late_blight
+12,tomato verticillium wilt/9.JPG,tomato verticillium wilt,tomato__verticillium_wilt
+12,tomato_late_blight/13.JPG,tomato_late_blight,tomato__late_blight
+13,tomato verticillium wilt/99.JPG,tomato verticillium wilt,tomato__verticillium_wilt
+13,tomato_late_blight/190.JPG,tomato_late_blight,tomato__late_blight

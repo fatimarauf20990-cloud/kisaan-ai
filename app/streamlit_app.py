@@ -1,4 +1,9 @@
 """Kisaan AI Streamlit app. Run: streamlit run app/streamlit_app.py  (models root: KISAAN_MODELS_DIR)."""
+import os
+
+# oneDNN makes batch-of-1 CPU inference pathologically slow on some CPUs; must be set before TensorFlow is imported.
+os.environ.setdefault("TF_ENABLE_ONEDNN_OPTS", "0")
+
 import sys
 from pathlib import Path
 

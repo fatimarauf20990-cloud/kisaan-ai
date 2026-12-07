@@ -12,7 +12,17 @@ Authors: Muhammad Hassan, Fatima Rauf.
    can take 5-10 minutes). Later runs start in seconds.
 4. The app opens in your browser automatically (usually http://localhost:8501). Close the window to stop it.
 
-RESULTS: to be filled after training (accuracy, macro-F1, top-3 accuracy, model comparison).
+## Results
+
+Test split (1,589 images the models never saw), evaluated once. Models trained on Google Colab; inference time
+measured on a laptop CPU (Intel Core i7-7600U), one image at a time.
+
+| Model | Accuracy | Top-3 accuracy | Macro-F1 | Parameters | Size | ms / image (CPU) |
+|---|---|---|---|---|---|---|
+| MobileNetV2 (transfer learning) | 91.4% | 99.2% | 0.908 | 2.32 M | 23.7 MB | 232 |
+| Baseline CNN | 70.7% | 91.6% | 0.679 | 0.40 M | 4.9 MB | 36 |
+
+Full numbers: `outputs/model_comparison.md` and `outputs/models/*/eval_test/`. Final report and slides: `reports/`.
 
 ## Data-leakage finding
 
@@ -34,12 +44,14 @@ for the split still uses the 64-bit pHash with threshold 6.
 
 ```
 src/kisaan/        labels, data_prep, data, models, train, evaluate, compare, predict, app_helpers, disease_info.json
-app/               streamlit_app.py
+app/               streamlit_app.py, ui_style.py
 notebooks/         kisaan_ai_colab.ipynb (generated)
 tools/             build_colab_notebook.py (regenerates the notebook from src/)
 tests/             pytest suite
 data/              raw zip, extracted images, split manifest (not committed)
-outputs/           trained models, evaluation, EDA (not committed)
+outputs/           trained models, evaluation results, EDA (committed)
+reports/           final report (.docx) and presentation (.pptx)
+run_kisaan.bat     one-click Windows launcher
 ```
 
 ## Local setup

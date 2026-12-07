@@ -1,0 +1,212 @@
+{
+  "conflict_candidate_threshold": 10,
+  "conflict_confirm_threshold": 44,
+  "corrupt_files": [],
+  "label_conflicts": [
+    [
+      {
+        "filepath": "Cherry Leaf Scorch/44.jpg",
+        "label": "cherry__leaf_scorch",
+        "raw_class": "Cherry Leaf Scorch"
+      },
+      {
+        "filepath": "Cherry brown_spot/17.jpg",
+        "label": "cherry__brown_spot",
+        "raw_class": "Cherry brown_spot"
+      }
+    ],
+    [
+      {
+        "filepath": "Cherry Normal leaf/17.jpg",
+        "label": "cherry__healthy",
+        "raw_class": "Cherry Normal leaf"
+      },
+      {
+        "filepath": "Cherry_shot hole disease/1.jpg",
+        "label": "cherry__shot_hole",
+        "raw_class": "Cherry_shot hole disease"
+      }
+    ],
+    [
+      {
+        "filepath": "Corn Fungal leaf/52.jpg",
+        "label": "maize__fungal_leaf",
+        "raw_class": "Corn Fungal leaf"
+      },
+      {
+        "filepath": "Corn gray leaf spot/132.jpg",
+        "label": "maize__gray_leaf_spot",
+        "raw_class": "Corn gray leaf spot"
+      }
+    ],
+    [
+      {
+        "filepath": "Corn Normal leaf/103.jpg",
+        "label": "maize__healthy",
+        "raw_class": "Corn Normal leaf"
+      },
+      {
+        "filepath": "Corn holcus_ leaf spot/35.jpg",
+        "label": "maize__holcus_leaf_spot",
+        "raw_class": "Corn holcus_ leaf spot"
+      }
+    ],
+    [
+      {
+        "filepath": "Corn gray leaf spot/8.jpg",
+        "label": "maize__gray_leaf_spot",
+        "raw_class": "Corn gray leaf spot"
+      },
+      {
+        "filepath": "Corn gray leaf spot/9.jpg",
+        "label": "maize__gray_leaf_spot",
+        "raw_class": "Corn gray leaf spot"
+      },
+      {
+        "filepath": "Corn holcus_ leaf spot/29.jpg",
+        "label": "maize__holcus_leaf_spot",
+        "raw_class": "Corn holcus_ leaf spot"
+      }
+    ],
+    [
+      {
+        "filepath": "Lokat Normal leaf/121.jpg",
+        "label": "loquat__healthy",
+        "raw_class": "Lokat Normal leaf"
+      },
+      {
+        "filepath": "lokat Leaf_spot/82.jpg",
+        "label": "loquat__leaf_spot",
+        "raw_class": "lokat Leaf_spot"
+      }
+    ],
+    [
+      {
+        "filepath": "Lokat Normal leaf/123.jpg",
+        "label": "loquat__healthy",
+        "raw_class": "Lokat Normal leaf"
+      },
+      {
+        "filepath": "lokat Leaf_spot/83.jpg",
+        "label": "loquat__leaf_spot",
+        "raw_class": "lokat Leaf_spot"
+      }
+    ],
+    [
+      {
+        "filepath": "tomato Fusarium Wilt/34.JPG",
+        "label": "tomato__fusarium_wilt",
+        "raw_class": "tomato Fusarium Wilt"
+      },
+      {
+        "filepath": "tomato_septoria_leaf/tomato_243.jpg",
+        "label": "tomato__septoria_leaf_spot",
+        "raw_class": "tomato_septoria_leaf"
+      }
+    ],
+    [
+      {
+        "filepath": "tomato spider mites/IMG_3672.JPG",
+        "label": "tomato__spider_mites",
+        "raw_class": "tomato spider mites"
+      },
+      {
+        "filepath": "tomato_leaf_mold/327.JPG",
+        "label": "tomato__leaf_mold",
+        "raw_class": "tomato_leaf_mold"
+      },
+      {
+        "filepath": "tomato_leaf_mold/328.JPG",
+        "label": "tomato__leaf_mold",
+        "raw_class": "tomato_leaf_mold"
+      }
+    ],
+    [
+      {
+        "filepath": "tomato verticillium wilt/10.JPG",
+        "label": "tomato__verticillium_wilt",
+        "raw_class": "tomato verticillium wilt"
+      },
+      {
+        "filepath": "tomato_late_blight/14.JPG",
+        "label": "tomato__late_blight",
+        "raw_class": "tomato_late_blight"
+      }
+    ],
+    [
+      {
+        "filepath": "tomato verticillium wilt/11.JPG",
+        "label": "tomato__verticillium_wilt",
+        "raw_class": "tomato verticillium wilt"
+      },
+      {
+        "filepath": "tomato_late_blight/15.JPG",
+        "label": "tomato__late_blight",
+        "raw_class": "tomato_late_blight"
+      }
+    ],
+    [
+      {
+        "filepath": "tomato verticillium wilt/45.JPG",
+        "label": "tomato__verticillium_wilt",
+        "raw_class": "tomato verticillium wilt"
+      },
+      {
+        "filepath": "tomato_late_blight/73.JPG",
+        "label": "tomato__late_blight",
+        "raw_class": "tomato_late_blight"
+      }
+    ],
+    [
+      {
+        "filepath": "tomato verticillium wilt/9.JPG",
+        "label": "tomato__verticillium_wilt",
+        "raw_class": "tomato verticillium wilt"
+      },
+      {
+        "filepath": "tomato_late_blight/13.JPG",
+        "label": "tomato__late_blight",
+        "raw_class": "tomato_late_blight"
+      }
+    ],
+    [
+      {
+        "filepath": "tomato verticillium wilt/99.JPG",
+        "label": "tomato__verticillium_wilt",
+        "raw_class": "tomato verticillium wilt"
+      },
+      {
+        "filepath": "tomato_late_blight/190.JPG",
+        "label": "tomato__late_blight",
+        "raw_class": "tomato_late_blight"
+      }
+    ]
+  ],
+  "n_classes": 52,
+  "n_conflict_candidate_pairs": 1209,
+  "n_conflict_confirmed_pairs": 16,
+  "n_corrupt": 0,
+  "n_duplicate_groups": 404,
+  "n_exact_duplicate_groups": 66,
+  "n_exact_duplicate_groups_across_classes": 7,
+  "n_groups": 10198,
+  "n_images": 10637,
+  "n_images_in_duplicate_groups": 843,
+  "n_images_in_exact_duplicate_groups": 132,
+  "n_label_conflict_clusters": 14,
+  "n_label_conflict_images": 30,
+  "phash_hamming_threshold": 6,
+  "seed": 42,
+  "smallest_test_class": "maize__fungal_leaf",
+  "smallest_test_class_count": 12,
+  "split_counts": {
+    "test": 1589,
+    "train": 7445,
+    "val": 1603
+  },
+  "split_ratios": {
+    "test": 0.15,
+    "train": 0.7,
+    "val": 0.15
+  }
+}

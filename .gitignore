@@ -5,13 +5,18 @@ __pycache__/
 data/raw/
 data/images/
 *.zip
+~$*
 
-# outputs/ is ignored, except the trained models the app needs
+# outputs/ is ignored, except the trained models the app needs and the result files the report uses
 outputs/*
 !outputs/models/
+!outputs/eda/
+!outputs/model_comparison.csv
+!outputs/model_comparison.md
 outputs/models/*
 !outputs/models/*/
 outputs/models/*/*
 !outputs/models/*/model.keras
 !outputs/models/*/model.weights.h5
 !outputs/models/*/config.json
+!outputs/models/*/eval_test/

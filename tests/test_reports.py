@@ -176,6 +176,18 @@ def test_slides_full(outputs, tmp_path):
     assert bundle.warnings == []
 
 
+def test_core_properties(tmp_path):
+    empty = tmp_path / "e"
+    empty.mkdir()
+    dpath, _ = build_report.build_report(empty, tmp_path / "r.docx")
+    ppath, _ = build_slides.build_slides(empty, tmp_path / "s.pptx")
+    for cp in (Document(str(dpath)).core_properties, Presentation(str(ppath)).core_properties):
+        assert cp.author == "Muhammad Hassan, Fatima Rauf"
+        assert cp.last_modified_by == "Fatima Rauf"
+        assert cp.comments == ""
+        assert cp.subject == "Crop-leaf disease screening with computer vision"
+
+
 def test_slides_missing_inputs_do_not_crash(tmp_path):
     empty = tmp_path / "e"
     empty.mkdir()
@@ -184,3 +196,34 @@ def test_slides_missing_inputs_do_not_crash(tmp_path):
     assert len(prs.slides) == 12
     assert "[MISSING: outputs/model_comparison.csv]" in pptx_text(prs)
     assert bundle.warnings
+
+
+def test_missing_history_is_graceful(outputs, tmp_path):
+    """Colab runs kept no history.json / training_curves.png: no placeholders, no under-trained claim."""
+    part = tmp_path / "nohist"
+    shutil.copytree(outputs, part)
+    for name in ("cnn", "mobilenetv2"):
+        (part / "models" / name / "history.json").unlink()
+        (part / "models" / name / "training_curves.png").unlink()
+    out, bundle = build_report.build_report(part, tmp_path / "r.docx")
+    text, _ = docx_text(out)
+    assert bundle.warnings == []
+    assert "[MISSING" not in text
+    assert "under-trained" not in text and "Training curves of" not in text
+    assert text.count("Per-epoch training logs from the Google Colab runs were not kept") == 1
+    sout, sb = build_slides.build_slides(part, tmp_path / "s.pptx")
+    stext = pptx_text(Presentation(str(sout)))
+    assert "[MISSING" not in stext and "under-trained" not in stext
+    assert sb.warnings == []
+
+
+def test_hardware_wording(outputs, tmp_path):
+    out, _ = build_report.build_report(outputs, tmp_path / "r.docx")
+    text, _ = docx_text(out)
+    assert "trained on Google Colab" in text
+    assert "Training time on Google Colab" in text
+    assert "trained on a laptop CPU" not in text and "on this CPU" not in text
+    assert "i7-7600U" in text  # inference timing hardware
+    sout, _ = build_slides.build_slides(outputs, tmp_path / "s.pptx")
+    stext = pptx_text(Presentation(str(sout)))
+    assert "Trained on Google Colab" in stext and "Trained on a laptop CPU" not in stext

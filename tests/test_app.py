@@ -58,6 +58,12 @@ def test_cached_dataset_is_float32(tmp_path_factory):
     assert x.dtype == tf.float32 and float(tf.reduce_max(x)) > 1.0
 
 
+def test_onednn_disabled_before_kisaan_import():
+    from pathlib import Path
+    src = (Path(__file__).resolve().parents[1] / "app" / "streamlit_app.py").read_text(encoding="utf8")
+    assert src.index("TF_ENABLE_ONEDNN_OPTS") < src.index("from kisaan")
+
+
 def test_app_metrics_without_macro_f1(monkeypatch, tmp_path, tmp_path_factory):
     import json
     import shutil

@@ -1,0 +1,11 @@
+{
+  "n_sampled": 200,
+  "seed": 0,
+  "n_exact": 114,
+  "n_within_confirm_threshold": 155,
+  "confirm_threshold": 44,
+  "pct_exact": 57.0,
+  "pct_within_confirm_threshold": 77.5,
+  "method": "256-bit pHash (imagehash.phash, hash_size=16) of the 8 rotations/mirrors of each sampled official-training image; minimum Hamming distance to any original image of the same raw class",
+  "train_zip_url": "https://data.mendeley.com/public-files/datasets/w8kh2xkspx/files/09b2fa7e-ffc1-412f-a717-f0078c4861b5/file_downloaded"
+}

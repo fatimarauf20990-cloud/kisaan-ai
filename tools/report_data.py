@@ -211,9 +211,10 @@ class Bundle:
         return list(self.warnings)
 
 
-def _read_json(b: Bundle, path: Path, rel: str):
+def _read_json(b: Bundle, path: Path, rel: str, optional=False):
     if not path.exists():
-        b.warn(f"[MISSING: {b.label(rel)}]")
+        if not optional:
+            b.warn(f"[MISSING: {b.label(rel)}]")
         return None
     try:
         return json.loads(path.read_text(encoding="utf-8"))
@@ -269,14 +270,15 @@ def load(outputs_dir) -> Bundle:
         d = mdir / name
         m = ModelData(name=name, dir=d, bundle=b)
         m.config = _read_json(b, d / "config.json", f"models/{name}/config.json")
-        m.history = _read_json(b, d / "history.json", f"models/{name}/history.json")
+        m.history = _read_json(b, d / "history.json", f"models/{name}/history.json", optional=True)
         ev = d / "eval_test"
         m.metrics = _read_json(b, ev / "metrics.json", f"models/{name}/eval_test/metrics.json")
         m.confused = _read_csv(b, ev / "top_confused_pairs.csv", f"models/{name}/eval_test/top_confused_pairs.csv")
         m.cm = _read_csv(b, ev / "confusion_matrix.csv", f"models/{name}/eval_test/confusion_matrix.csv",
                          index_col=0)
         m.figs = {
-            "curves": _fig(b, d / "training_curves.png", f"models/{name}/training_curves.png"),
+            # per-epoch logs are optional (the Colab runs did not keep them)
+            "curves": _fig(b, d / "training_curves.png", f"models/{name}/training_curves.png", optional=True),
             "confusion": _fig(b, ev / "confusion_matrix.png", f"models/{name}/eval_test/confusion_matrix.png"),
             # misclassified.png is not written when the model makes no errors -> optional
             "misclassified": _fig(b, ev / "misclassified.png", f"models/{name}/eval_test/misclassified.png"),
@@ -305,9 +307,9 @@ def discussion_facts(b: Bundle) -> list[str]:
         ranked = sorted(with_metrics, key=lambda m: -m.metrics["macro_f1"])
         a, c = ranked[0], ranked[1]
         d_acc = (a.metrics["accuracy"] - c.metrics["accuracy"]) * 100
-        d_f1 = (a.metrics["macro_f1"] - c.metrics["macro_f1"]) * 100
+        d_f1 = (a.metrics["macro_f1"] - c.metrics["macro_f1"])
         out.append(f"{a.title} achieved the higher test macro-F1 ({a.metrics['macro_f1']:.4f} against "
-                   f"{c.metrics['macro_f1']:.4f}, a difference of {d_f1:.1f} percentage points) and "
+                   f"{c.metrics['macro_f1']:.4f}, a difference of {d_f1:.3f}) and "
                    f"{'higher' if d_acc >= 0 else 'lower'} accuracy ({a.metrics['accuracy']:.4f} against "
                    f"{c.metrics['accuracy']:.4f}, a difference of {abs(d_acc):.1f} percentage points).")
     elif len(with_metrics) == 1:
@@ -339,4 +341,91 @@ def discussion_facts(b: Bundle) -> list[str]:
             out.append(f"At the confidence threshold of {thr:.2f} chosen on the validation split, "
                        f"{best.title} answered {cov * 100:.1f}% of test images with an accuracy of "
                        f"{acc * 100:.1f}% on those answered images.")
+    return out
+
+
+INFERENCE_HARDWARE = "a laptop CPU (Intel Core i7-7600U, 16 GB RAM)"
+
+
+def tf_version(b: Bundle):
+    """TensorFlow version recorded in the model configs (the training environment), else Missing."""
+    for m in b.models:
+        if m.config and m.config.get("tf_version"):
+            return m.config["tf_version"]
+    return Missing("models/<model>/config.json:tf_version")
+
+
+def local_tf_version() -> str | None:
+    """TensorFlow version installed where the report is built (used for local evaluation), if any."""
+    try:
+        from importlib.metadata import version
+        return version("tensorflow")
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def environment_sentence(b: Bundle) -> list:
+    """Training / evaluation environment, with the training TensorFlow version read from config.json."""
+    parts = ["The models were trained on Google Colab with TensorFlow ", str(tf_version(b)), ". "]
+    loc = local_tf_version()
+    parts.append("Test evaluation and inference timing were run locally on " + INFERENCE_HARDWARE
+                 + (f" with TensorFlow {loc}." if loc else "."))
+    return parts
+
+
+def latency_note() -> str:
+    return ("Inference time (ms/image) was measured on the laptop CPU described above (Intel Core i7-7600U) with "
+            "batch size 1, after one warm-up call.")
+
+
+def training_time_sentence(b: Bundle) -> list:
+    parts = []
+    for m in b.models:
+        tt = m.cfg("training_time_seconds")
+        ep = m.cfg("epochs_run")
+        if is_missing(tt) or is_missing(ep):
+            parts.append(f"{m.title}: {tt if is_missing(tt) else ep}")
+        else:
+            parts.append(f"{m.title}: {tt:.0f} s ({tt / 60:.1f} min) for {ep} epochs")
+    return ["Training time on Google Colab was " + "; ".join(str(p) for p in parts) + "."] if parts else []
+
+
+def has_history(m: ModelData) -> bool:
+    return bool(((m.history or {}).get("history") or {}).get("val_loss"))
+
+
+def logs_note(b: Bundle) -> str | None:
+    """One plain sentence when per-epoch training logs are unavailable for any model, else None."""
+    if all(has_history(m) for m in b.models if m.config):
+        return None
+    return ("Per-epoch training logs from the Google Colab runs were not kept, so training curves are not shown; "
+            "epoch counts and training times are taken from each model's config.json.")
+
+
+def under_training(m: ModelData):
+    """Dict with best/last epoch (1-based) of val_loss, or None if history is unavailable."""
+    h = (m.history or {}).get("history", {})
+    vl = h.get("val_loss")
+    if not vl:
+        return None
+    best = min(range(len(vl)), key=lambda i: vl[i])
+    return {"best": best + 1, "last": len(vl), "at_limit": best == len(vl) - 1}
+
+
+def under_training_facts(b: Bundle) -> list[str]:
+    """Computed from history.json. With restore-best early stopping (patience 5), a best epoch equal to the
+    last epoch run means training did not early-stop but ended at the epoch limit."""
+    out = []
+    for m in b.models:
+        u = under_training(m)
+        if u is None:
+            continue
+        if u["at_limit"]:
+            out.append(f"{m.title}: the lowest validation loss occurred at epoch {u['best']} of {u['last']}, the "
+                       f"last epoch run, and early stopping did not trigger. Training therefore stopped at the "
+                       f"epoch limit while validation loss was still improving, so the model may be under-trained "
+                       f"and longer training could improve it.")
+        else:
+            out.append(f"{m.title}: the lowest validation loss occurred at epoch {u['best']} of {u['last']} "
+                       f"epochs run, so training had passed its best point.")
     return out

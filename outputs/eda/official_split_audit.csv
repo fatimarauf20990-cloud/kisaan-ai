@@ -1,0 +1,201 @@
+file,raw_class,min_d256
+train/tomato Fusarium Wilt/tomato_075.jpeg,tomato Fusarium Wilt,0
+train/tomato_bacterial_spot/tomato_838.jpg,tomato_bacterial_spot,0
+train/Apricot blight leaf disease/94.jpeg,Apricot blight leaf disease,0
+train/Grape Downy mildew leaf/520.jpg,Grape Downy mildew leaf,100
+train/tomato_leaf_miner/tomato_108.jpg,tomato_leaf_miner,2
+train/tomato_leaf_curl/tomato_007.jpg,tomato_leaf_curl,0
+train/tomato_bacterial_spot/tomato_1017.jpg,tomato_bacterial_spot,0
+train/Grape Powdery_mildew leaf/602.jpg,Grape Powdery_mildew leaf,0
+train/tomato_late_blight/tomato_395.jpg,tomato_late_blight,0
+train/Pear fire blight/189.jpg,Pear fire blight,0
+train/Walnut Blotch_leaf disease/1.jpg,Walnut Blotch_leaf disease,0
+train/Fig normal leaf/596.jpg,Fig normal leaf,102
+train/tomato_leaf_curl/tomato_756.jpg,tomato_leaf_curl,0
+train/Cherry Normal leaf/406.jpeg,Cherry Normal leaf,0
+train/Grape Normal_leaf/423.jpg,Grape Normal_leaf,2
+train/Cherry Normal leaf/434.jpeg,Cherry Normal leaf,0
+train/Bean Normal leaf/81.jpg,Bean Normal leaf,0
+train/Walnut Normal_leaf/592.jpeg,Walnut Normal_leaf,102
+train/Grape Brown spot leaf/600.jpg,Grape Brown spot leaf,90
+train/tomato_leaf_mold/tomato_087.jpg,tomato_leaf_mold,98
+train/Walnut Blotch_leaf disease/873.jpg,Walnut Blotch_leaf disease,2
+train/Cherry purple leaf spot/41.jpg,Cherry purple leaf spot,0
+train/Grape shot hole leaf disease/106.jpg,Grape shot hole leaf disease,2
+train/Bean shot_hole/231.jpg,Bean shot_hole,2
+train/Bean Fungal_leaf disease/264.jpg,Bean Fungal_leaf disease,102
+train/lokat Leaf_spot/522.jpg,lokat Leaf_spot,2
+train/tomato_late_blight/tomato_1105.jpg,tomato_late_blight,0
+train/tomato_septoria_leaf/tomato_1238.jpg,tomato_septoria_leaf,0
+train/Bean shot_hole/346.jpg,Bean shot_hole,0
+train/Pear Black spot _ leaf disease/751.jpg,Pear Black spot _ leaf disease,2
+train/tomato_early_blight/tomato_204.jpg,tomato_early_blight,0
+train/Grape shot hole leaf disease/464.jpg,Grape shot hole leaf disease,96
+train/Walnut Normal_leaf/150.jpg,Walnut Normal_leaf,0
+train/Fig Brown spot/157.jpg,Fig Brown spot,0
+train/tomato_leaf_mold/tomato_884.jpg,tomato_leaf_mold,0
+train/tomato_late_blight/tomato_422.jpg,tomato_late_blight,0
+train/tomato_early_blight/tomato_763.jpg,tomato_early_blight,0
+train/tomato_leaf_miner/tomato_351.jpg,tomato_leaf_miner,2
+train/Grape Downy mildew leaf/613.jpg,Grape Downy mildew leaf,0
+train/Apricot shot_hole/788.jpeg,Apricot shot_hole,104
+train/tomato_leaf_mold/tomato_633.jpg,tomato_leaf_mold,0
+train/Apple Brown_spot/450.jpg,Apple Brown_spot,0
+train/Bean Normal leaf/718.jpg,Bean Normal leaf,0
+train/tomato verticillium wilt/tomato_139.jpg,tomato verticillium wilt,0
+train/Walnut Shot_hole/358.jpg,Walnut Shot_hole,0
+train/Apple black_spot/166.jpg,Apple black_spot,76
+train/Walnut Normal_leaf/21.jpg,Walnut Normal_leaf,2
+train/tomato_leaf_curl/tomato_1371.jpg,tomato_leaf_curl,0
+train/lokat Leaf_spot/697.jpg,lokat Leaf_spot,0
+train/Grape Brown spot leaf/210.jpg,Grape Brown spot leaf,0
+train/lokat Leaf_spot/228.jpg,lokat Leaf_spot,20
+train/Apricot shot_hole/829.jpeg,Apricot shot_hole,0
+train/Corn Normal leaf/564.jpg,Corn Normal leaf,100
+train/tomato_septoria_leaf/tomato_608.jpg,tomato_septoria_leaf,0
+train/Fig_rust leaf/248.jpg,Fig_rust leaf,102
+train/Grape Anthracnose leaf/796.jpg,Grape Anthracnose leaf,90
+train/Cherry purple leaf spot/146.jpg,Cherry purple leaf spot,102
+train/tomato_leaf_mold/tomato_259.jpg,tomato_leaf_mold,0
+train/tomato_healthy_leaf/tomato_1009.jpg,tomato_healthy_leaf,0
+train/Bean Normal leaf/597.jpg,Bean Normal leaf,0
+train/Bean Fungal_leaf disease/660.jpg,Bean Fungal_leaf disease,48
+train/Grape shot hole leaf disease/692.jpg,Grape shot hole leaf disease,96
+train/tomato_leaf_curl/tomato_969.jpg,tomato_leaf_curl,98
+train/tomato_leaf_curl/tomato_1115.jpg,tomato_leaf_curl,0
+train/Cherry brown_spot/487.jpg,Cherry brown_spot,6
+train/Grape Powdery_mildew leaf/493.jpg,Grape Powdery_mildew leaf,0
+train/tomato_leaf_mold/tomato_801.jpg,tomato_leaf_mold,0
+train/Grape Normal_leaf/97.jpg,Grape Normal_leaf,0
+train/Cherry Leaf Scorch/452.jpg,Cherry Leaf Scorch,6
+train/tomato_leaf_mold/tomato_551.jpg,tomato_leaf_mold,0
+train/lokat Leaf_spot/674.jpg,lokat Leaf_spot,0
+train/tomato_leaf_mold/tomato_1448.jpg,tomato_leaf_mold,0
+train/Fig Blight_leaf disease/82.jpg,Fig Blight_leaf disease,0
+train/Walnut Blotch_leaf disease/949.jpg,Walnut Blotch_leaf disease,2
+train/tomato_leaf_mold/tomato_537.jpg,tomato_leaf_mold,104
+train/Walnut Blotch_leaf disease/1249.jpg,Walnut Blotch_leaf disease,0
+train/Grape Normal_leaf/767.jpg,Grape Normal_leaf,2
+train/tomato_early_blight/tomato_913.jpg,tomato_early_blight,102
+train/Bean Normal leaf/621.jpg,Bean Normal leaf,0
+train/Walnut Blotch_leaf disease/541.jpg,Walnut Blotch_leaf disease,2
+train/tomato Fusarium Wilt/tomato_052.jpg,tomato Fusarium Wilt,2
+train/Grape shot hole leaf disease/513.jpg,Grape shot hole leaf disease,0
+train/Walnut Anthracnose_leaf disease/226.jpg,Walnut Anthracnose_leaf disease,2
+train/Grape Brown spot leaf/104.jpg,Grape Brown spot leaf,92
+train/Grape Normal_leaf/925.jpg,Grape Normal_leaf,0
+train/Corn Normal leaf/14.jpg,Corn Normal leaf,0
+train/Corn Normal leaf/465.jpg,Corn Normal leaf,0
+train/Corn Normal leaf/308.jpg,Corn Normal leaf,104
+train/Apple Normal/668.jpg,Apple Normal,100
+train/Walnut Normal_leaf/261.jpeg,Walnut Normal_leaf,0
+train/Grape Downy mildew leaf/589.jpg,Grape Downy mildew leaf,2
+train/tomato_late_blight/tomato_390.jpg,tomato_late_blight,0
+train/Bean bean rust image/44.jpg,Bean bean rust image,100
+train/Bean Normal leaf/514.jpg,Bean Normal leaf,0
+train/Cherry Leaf Scorch/772.jpg,Cherry Leaf Scorch,2
+train/Cherry purple leaf spot/562.jpg,Cherry purple leaf spot,4
+train/Apricot blight leaf disease/39.jpg,Apricot blight leaf disease,2
+train/Bean Fungal_leaf disease/649.jpg,Bean Fungal_leaf disease,0
+train/tomato_leaf_mold/tomato_1466.jpg,tomato_leaf_mold,100
+train/tomato spider mites/tomato_153.jpg,tomato spider mites,0
+train/tomato_leaf_miner/tomato_562.jpg,tomato_leaf_miner,0
+train/Grape Normal_leaf/1394.jpg,Grape Normal_leaf,0
+train/tomato_leaf_miner/tomato_380.jpg,tomato_leaf_miner,0
+train/Grape Anthracnose leaf/611.jpg,Grape Anthracnose leaf,4
+train/Fig normal leaf/404.jpg,Fig normal leaf,100
+train/Walnut Blotch_leaf disease/159.jpg,Walnut Blotch_leaf disease,0
+train/tomato_bacterial_spot/tomato_763.jpg,tomato_bacterial_spot,0
+train/Walnut Anthracnose_leaf disease/465.jpg,Walnut Anthracnose_leaf disease,0
+train/Grape Normal_leaf/137.jpg,Grape Normal_leaf,0
+train/tomato_healthy_leaf/tomato_1163.jpg,tomato_healthy_leaf,0
+train/tomato_leaf_curl/tomato_1316.jpg,tomato_leaf_curl,0
+train/Pear fire blight/148.jpg,Pear fire blight,106
+train/Bean Fungal_leaf disease/774.jpg,Bean Fungal_leaf disease,0
+train/lokat Leaf_spot/176.jpg,lokat Leaf_spot,98
+train/Walnut Normal_leaf/262.jpeg,Walnut Normal_leaf,0
+train/Cherry brown_spot/858.jpg,Cherry brown_spot,0
+train/tomato_leaf_curl/tomato_041.jpg,tomato_leaf_curl,0
+train/Walnut Blotch_leaf disease/1216.jpg,Walnut Blotch_leaf disease,0
+train/Walnut Shot_hole/646.jpg,Walnut Shot_hole,0
+train/Lokat Normal leaf/109.jpg,Lokat Normal leaf,94
+train/Corn Normal leaf/523.jpg,Corn Normal leaf,2
+train/Grape Brown spot leaf/16.jpg,Grape Brown spot leaf,102
+train/Apple Brown_spot/579.jpg,Apple Brown_spot,4
+train/Grape Normal_leaf/1122.jpg,Grape Normal_leaf,98
+train/Cherry brown_spot/963.jpg,Cherry brown_spot,2
+train/Fig_rust leaf/175.jpg,Fig_rust leaf,2
+train/Pear Normal _leaf/673.jpg,Pear Normal _leaf,0
+train/Corn gray leaf spot/213.jpg,Corn gray leaf spot,0
+train/lokat Leaf_spot/661.jpg,lokat Leaf_spot,0
+train/tomato_early_blight/tomato_1093.jpg,tomato_early_blight,100
+train/Apricot shot_hole/782.jpeg,Apricot shot_hole,0
+train/Bean shot_hole/340.jpg,Bean shot_hole,100
+train/Cherry purple leaf spot/374.jpg,Cherry purple leaf spot,4
+train/Fig normal leaf/75.jpg,Fig normal leaf,4
+train/Apricot Normal/369.jpg,Apricot Normal,0
+train/Walnut Anthracnose_leaf disease/120.jpg,Walnut Anthracnose_leaf disease,100
+train/Walnut Shot_hole/886.jpg,Walnut Shot_hole,0
+train/tomato_leaf_mold/tomato_1085.jpg,tomato_leaf_mold,0
+train/Walnut Blotch_leaf disease/889.jpg,Walnut Blotch_leaf disease,4
+train/Bean Fungal_leaf disease/28.jpg,Bean Fungal_leaf disease,94
+train/Apple Normal/298.jpg,Apple Normal,2
+train/Cherry Leaf Scorch/430.jpg,Cherry Leaf Scorch,0
+train/Corn Normal leaf/413.jpg,Corn Normal leaf,0
+train/Walnut leaf gall mite/234.jpg,Walnut leaf gall mite,0
+train/Walnut Anthracnose_leaf disease/244.jpg,Walnut Anthracnose_leaf disease,98
+train/Cherry Leaf Scorch/150.jpg,Cherry Leaf Scorch,0
+train/tomato spider mites/tomato_148.jpg,tomato spider mites,104
+train/Bean Normal leaf/615.jpg,Bean Normal leaf,0
+train/Pear Normal _leaf/56.jpg,Pear Normal _leaf,72
+train/Cherry brown_spot/9.jpg,Cherry brown_spot,0
+train/Apricot blight leaf disease/112.jpg,Apricot blight leaf disease,16
+train/Walnut leaf gall mite/186.jpg,Walnut leaf gall mite,0
+train/Apple Brown_spot/899.jpg,Apple Brown_spot,2
+train/Fig Blight_leaf disease/260.jpg,Fig Blight_leaf disease,0
+train/Corn Normal leaf/204.jpg,Corn Normal leaf,100
+train/Cherry Leaf Scorch/399.jpg,Cherry Leaf Scorch,0
+train/tomato_late_blight/tomato_568.jpg,tomato_late_blight,2
+train/Fig normal leaf/131.jpg,Fig normal leaf,0
+train/Apricot shot_hole/717.jpg,Apricot shot_hole,2
+train/Apple Brown_spot/967.jpg,Apple Brown_spot,0
+train/tomato_leaf_mold/tomato_341.jpg,tomato_leaf_mold,0
+train/tomato_early_blight/tomato_1063.jpg,tomato_early_blight,0
+train/Walnut Normal_leaf/82.jpg,Walnut Normal_leaf,2
+train/Bean shot_hole/4.jpg,Bean shot_hole,102
+train/Grape Downy mildew leaf/580.jpg,Grape Downy mildew leaf,92
+train/Bean bean rust image/494.jpg,Bean bean rust image,0
+train/Fig_rust leaf/197.jpg,Fig_rust leaf,0
+train/Bean Fungal_leaf disease/16.jpg,Bean Fungal_leaf disease,100
+train/Grape Powdery_mildew leaf/470.jpg,Grape Powdery_mildew leaf,0
+train/Pear Black spot _ leaf disease/544.jpg,Pear Black spot _ leaf disease,90
+train/tomato_early_blight/tomato_329.jpg,tomato_early_blight,0
+train/Corn holcus_ leaf spot/319.jpg,Corn holcus_ leaf spot,0
+train/Apricot shot_hole/714.jpg,Apricot shot_hole,0
+train/tomato_leaf_curl/tomato_687.jpg,tomato_leaf_curl,0
+train/tomato_healthy_leaf/tomato_886.jpg,tomato_healthy_leaf,0
+train/Apricot blight leaf disease/60.jpg,Apricot blight leaf disease,100
+train/Walnut Blotch_leaf disease/553.jpg,Walnut Blotch_leaf disease,2
+train/Bean shot_hole/359.jpg,Bean shot_hole,0
+train/tomato spider mites/tomato_152.jpg,tomato spider mites,102
+train/Fig Blight_leaf disease/541.jpg,Fig Blight_leaf disease,0
+train/Grape Downy mildew leaf/593.jpg,Grape Downy mildew leaf,2
+train/Pear fire blight/218.jpg,Pear fire blight,0
+train/tomato_late_blight/tomato_090.jpg,tomato_late_blight,0
+train/tomato_septoria_leaf/tomato_756.jpg,tomato_septoria_leaf,0
+train/Corn gray leaf spot/151.jpg,Corn gray leaf spot,2
+train/Fig Blight_leaf disease/94.jpg,Fig Blight_leaf disease,0
+train/Apricot shot_hole/538.jpg,Apricot shot_hole,0
+train/Cherry_shot hole disease/185.jpg,Cherry_shot hole disease,0
+train/Cherry_shot hole disease/405.jpeg,Cherry_shot hole disease,0
+train/Lokat Normal leaf/73.jpg,Lokat Normal leaf,4
+train/tomato_leaf_miner/tomato_883.jpg,tomato_leaf_miner,0
+train/Grape Brown spot leaf/611.jpg,Grape Brown spot leaf,2
+train/Cherry brown_spot/968.jpg,Cherry brown_spot,56
+train/Walnut Blotch_leaf disease/571.jpg,Walnut Blotch_leaf disease,0
+train/tomato_early_blight/tomato_738.jpg,tomato_early_blight,0
+train/Corn gray leaf spot/47.jpg,Corn gray leaf spot,2
+train/Apple Brown_spot/400.jpg,Apple Brown_spot,86
+train/tomato_late_blight/tomato_1074.jpg,tomato_late_blight,0
+train/tomato_bacterial_spot/tomato_139.jpg,tomato_bacterial_spot,0
+train/tomato_septoria_leaf/tomato_713.jpg,tomato_septoria_leaf,0

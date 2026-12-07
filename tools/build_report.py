@@ -257,7 +257,7 @@ class Report:
         if best is not None:
             parts += [f"The best model, {best.title}, reached a test accuracy of ", rd.pct(best.metric("accuracy")),
                       " and a macro-averaged F1 score of ", rd.f4(best.metric("macro_f1")),
-                      " on the test split. Predictions below a validation-chosen confidence threshold are "
+                      " on the test split. Models were trained on Google Colab. Predictions below a validation-chosen confidence threshold are "
                       "reported as uncertain. The system is an educational prototype and gives no treatment advice."]
         else:
             parts += [Missing("outputs/models/<model>/eval_test/metrics.json"),
@@ -269,17 +269,15 @@ class Report:
     def introduction(self):
         self.h("1 Introduction", 1)
         self.h("1.1 Background", 2)
-        self.p("Crop diseases reduce yield and quality, and early detection allows farmers and extension workers to "
-               "react before an infection spreads across a field. In Pakistan, fruit, vegetable and cereal crops "
-               "are grown by many smallholders who often have limited immediate access to plant pathologists. "
-               "Image classification with deep learning offers a low-cost way to screen a leaf photograph taken "
-               "with an ordinary camera or phone and to indicate the most likely condition.")
+        self.p("Crop diseases can reduce productivity and quality, and timely expert diagnosis is not always available. "
+               "Leaf symptoms are visible in a photograph, so image classification with deep learning could be used "
+               "to screen a leaf photograph taken with an ordinary camera or phone and to indicate the most likely "
+               "condition. This project investigates that idea on a dataset of Pakistani crop leaves.")
         self.h("1.2 Problem statement", 2)
-        self.p("Most public leaf-disease datasets and published models concentrate on a few crops photographed "
-               "under laboratory conditions, and many report accuracy figures that may be inflated by duplicated "
-               "or augmented images shared between training and test data. There is a need for a transparent, "
-               "reproducible multi-crop classifier trained on locally collected Pakistani data, evaluated "
-               "without data leakage, and able to say when it is uncertain.")
+        self.p("Accuracy figures can be inflated when duplicated or augmented images are shared between training and "
+               "test data; we check for this in the dataset we use. The problem addressed here is to build a "
+               "transparent, reproducible multi-crop classifier trained on locally collected Pakistani data, "
+               "evaluated without data leakage, and able to say when it is uncertain.")
         self.h("1.3 Aim and objectives", 2)
         self.p("The aim of this project is to build and evaluate a computer vision system that screens leaf images "
                "of multiple crops grown in Pakistan for disease. The objectives are:")
@@ -393,7 +391,9 @@ class Report:
         if stages:
             ep = "; ".join(f"{st['name'].replace('_', ' ')}: {st['epochs']} epochs run" for st in stages)
         else:
-            ep = Missing(b.label("models/mobilenetv2/history.json"))
+            e = mn.cfg("epochs_run", default_missing=False) if mn else None
+            ep = (f"{e} epochs in total over the two stages" if e is not None
+                  else "see the epoch count in the training setup table")
         self.p("MobileNetV2 (Howard et al., 2017; Sandler et al., 2018) with ImageNet weights is used as a "
                "transfer-learning model. In stage 1 the pretrained base is frozen and only the new "
                "classification head (global average pooling, dropout 0.3, dense softmax) is trained. In stage 2 "
@@ -415,6 +415,10 @@ class Report:
             tt = m.cfg("training_time_seconds")
             rows.append([f"Training time ({m.name})", tt if is_missing(tt) else f"{tt:.0f} s"])
         self.table(["Setting", "Value"], rows, "Training setup (from code and config.json).", widths=[2.4, 3.8])
+        self.p(*rd.environment_sentence(b))
+        self.p(*rd.training_time_sentence(b))
+        if rd.logs_note(b):
+            self.p(rd.logs_note(b))
         self.h("3.5 Confidence threshold", 2)
         best = b.best_model() or (b.models[0] if b.models else None)
         rule_parts = []
@@ -449,16 +453,16 @@ class Report:
                              f"{_fmt(r.get('ms_per_image'), '{:.1f}')} ({r.get('device', '?')})"])
             self.table(["Model", "Parameters", "Accuracy", "Top-3", "Macro-F1", "Train time (s)", "Size (MB)",
                         "ms/image (device)"], rows, "Test-set comparison of the trained models.", font=8.5)
-            self.p("Latency is measured per single image on the device shown and is not comparable between CPU "
-                   "and GPU.", size=9.5, italic=True)
+            self.p(rd.latency_note() + " Training times are wall-clock times of the Google Colab runs (from config.json); they are not comparable with the local inference times.", size=9.5, italic=True)
         for i, m in enumerate(b.models, start=2):
             self.model_results(m, i)
 
     def model_results(self, m: rd.ModelData, idx: int):
         b = self.b
         self.h(f"4.{idx} {m.title}", 2)
-        self.figure(m.figs["curves"], f"Training curves of {m.title} (loss and accuracy; dashed line marks the "
-                                      "start of fine-tuning where applicable).")
+        if not is_missing(m.figs["curves"]):
+            self.figure(m.figs["curves"], f"Training curves of {m.title} (loss and accuracy; dashed line marks the "
+                                          "start of fine-tuning where applicable).")
         rows = [["Accuracy", rd.f4(m.metric("accuracy"))], ["Top-3 accuracy", rd.f4(m.metric("top3_accuracy"))]]
         for label, key in (("Macro precision", "macro_precision"), ("Macro recall", "macro_recall"),
                            ("Macro F1", "macro_f1"), ("Weighted precision", "weighted_precision"),
@@ -511,6 +515,10 @@ class Report:
                    " (the discussion is generated from the evaluation results).")
         else:
             self.bullets(facts)
+        ut = rd.under_training_facts(b)
+        if ut:
+            self.p("Training length. ")
+            self.bullets(ut)
         self.p("Interpretation (not tested in this project): errors between classes of the same crop are "
                "plausibly related to visually similar symptoms, for example different spot-type diseases on the "
                "same leaf shape. Verifying this would need expert review of the misclassified images.", italic=True)
@@ -539,7 +547,9 @@ class Report:
 
     def limitations(self):
         self.h("7 Limitations and ethical safeguards", 1)
-        self.bullets([
+        self.bullets(rd.under_training_facts(self.b) + [
+            "Hardware: models were trained on Google Colab, while inference times were measured on a laptop "
+            "CPU (batch size 1); times will differ on other hardware.",
             "Label noise: the source data contained images filed under conflicting labels; the detected cases "
             "were excluded, but undetected label errors may remain.",
             "Image style: many images are lab-style leaf photographs with simple backgrounds; field photographs "
@@ -642,6 +652,13 @@ def _fmt(v, f):
 def build_report(outputs_dir="outputs", out="reports/Kisaan_AI_Final_Report.docx"):
     bundle = rd.load(outputs_dir)
     doc = Report(bundle).build()
+    cp = doc.core_properties
+    cp.author = "Muhammad Hassan, Fatima Rauf"
+    cp.last_modified_by = "Fatima Rauf"
+    cp.title = "Kisaan AI — Final Report"
+    cp.subject = "Crop-leaf disease screening with computer vision"
+    cp.comments = ""
+    cp.keywords = "Kisaan AI, PlantCity, MobileNetV2, CNN, NUST"
     out = Path(out)
     out.parent.mkdir(parents=True, exist_ok=True)
     doc.save(str(out))

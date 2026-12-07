@@ -1,8 +1,12 @@
 """Compare trained models: python -m kisaan.compare outputs/models/cnn outputs/models/mobilenetv2"""
 import argparse
 import json
+import os
 import time
 from pathlib import Path
+
+# Inference timing is batch-1, which is pathological with oneDNN on some CPUs; set before importing TensorFlow.
+os.environ.setdefault("TF_ENABLE_ONEDNN_OPTS", "0")
 
 import pandas as pd
 import tensorflow as tf

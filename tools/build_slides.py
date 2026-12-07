@@ -179,13 +179,13 @@ class Deck:
 
         # 2 problem
         sl = self.slide("Problem and aim",
-                        "Crop diseases reduce yield, and early screening helps farmers act before a disease spreads. "
-                        "Many published results are inflated by duplicated images, so our aim is an honest, leakage-free "
+                        "Crop diseases can reduce productivity, and timely expert diagnosis is not always available. Leaf "
+                        "symptoms are visible in a photograph, so our aim is a leakage-free, honestly evaluated "
                         "multi-crop classifier that can also say when it is uncertain.")
-        self.bullets(sl, ["Crop diseases cut yield; early screening limits the spread",
-                          "Few public models cover many Pakistani crops",
-                          "Reported accuracy is often inflated by duplicate images",
-                          "Aim: honest multi-crop leaf-disease screening",
+        self.bullets(sl, ["Crop diseases can reduce productivity; timely expert diagnosis is not always available",
+                          "Leaf symptoms are visible in a smartphone photo",
+                          "Aim: classify selected healthy and diseased crop leaves relevant to Pakistan",
+                          "Honest evaluation: leakage-free split of the PlantCity data",
                           "Output: top-3 prediction or an explicit \"uncertain\""])
 
         # 3 dataset
@@ -289,8 +289,9 @@ class Deck:
                            rd.f4(best.metric("macro_f1"))], 0.7, 5.2, 12, 0.7, size=26, bold=True, color=NAVY)
         else:
             self.text(sl, Missing("best model (needs eval_test/metrics.json)"), 0.7, 5.2, 12, 0.7, size=24)
-        self.text(sl, "Test split, evaluated once. Latency device-dependent (CPU vs GPU).", 0.7, 6.2, 12, 0.5,
-                  size=16, italic=True)
+        self.text(sl, ("Test split, evaluated once. Trained on Google Colab (TF " + str(rd.tf_version(b)) + "). "
+                   + "".join(rd.training_time_sentence(b)) + " ms/image: laptop CPU (i7-7600U, 16 GB), batch size 1."), 0.7, 5.9, 12, 0.9,
+                  size=14, italic=True)
 
         # 9 hard classes
         worst = best.worst_classes(3) if best else None
@@ -329,11 +330,14 @@ class Deck:
                         ["The data come from one source and two districts, so field performance may differ. "
                          "Uncertain predictions are flagged using a threshold of ", rd.f4(thr),
                          " chosen on the validation split. The app never gives treatment advice."])
-        self.bullets(sl, ["One dataset, two districts; lab-style backgrounds",
-                          "Label noise in the source data (conflicts excluded)",
+        self.bullets(sl, ["One dataset, two districts; lab-style backgrounds; label noise possible",
                           "Only the 52 supported classes; high confidence is not proof",
                           ["Confidence threshold ", rd.f4(thr), " tuned on validation"],
-                          "No treatment advice; confirm with an expert"], size=24)
+                          "Trained on Google Colab; ms/image measured on a laptop CPU" if not any(
+                              (rd.under_training(m) or {}).get("at_limit") for m in b.models) else
+                          "Trained on Google Colab; stopped at the epoch limit while validation loss was still "
+                          "improving, so models may be under-trained",
+                          "No treatment advice; confirm with an expert"], size=22)
 
         # 12 conclusion
         sl = self.slide("Conclusion", "To conclude: we audited the data, removed leakage and label conflicts, compared two "
@@ -351,6 +355,13 @@ class Deck:
 def build_slides(outputs_dir="outputs", out="reports/Kisaan_AI_Presentation.pptx"):
     bundle = rd.load(outputs_dir)
     prs = Deck(bundle).build()
+    cp = prs.core_properties
+    cp.author = "Muhammad Hassan, Fatima Rauf"
+    cp.last_modified_by = "Fatima Rauf"
+    cp.title = "Kisaan AI — Presentation"
+    cp.subject = "Crop-leaf disease screening with computer vision"
+    cp.comments = ""
+    cp.keywords = "Kisaan AI, PlantCity, MobileNetV2, CNN, NUST"
     out = Path(out)
     out.parent.mkdir(parents=True, exist_ok=True)
     prs.save(str(out))

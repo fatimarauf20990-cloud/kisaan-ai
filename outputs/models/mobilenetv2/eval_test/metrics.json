@@ -1,0 +1,342 @@
+{
+  "split": "test",
+  "num_samples": 1589,
+  "accuracy": 0.9144115796098174,
+  "top3_accuracy": 0.9918187539332913,
+  "macro_avg": {
+    "precision": 0.9137425015364266,
+    "recall": 0.9082007152225426,
+    "f1-score": 0.9076848329444294,
+    "support": 1589.0
+  },
+  "weighted_avg": {
+    "precision": 0.9184509743951058,
+    "recall": 0.9144115796098174,
+    "f1-score": 0.913777109081066,
+    "support": 1589.0
+  },
+  "macro_precision": 0.9137425015364266,
+  "macro_recall": 0.9082007152225426,
+  "macro_f1": 0.9076848329444294,
+  "weighted_precision": 0.9184509743951058,
+  "weighted_recall": 0.9144115796098174,
+  "weighted_f1": 0.913777109081066,
+  "per_class": {
+    "apple__black_spot": {
+      "precision": 1.0,
+      "recall": 0.9333333333333333,
+      "f1-score": 0.9655172413793104,
+      "support": 15.0
+    },
+    "apple__brown_spot": {
+      "precision": 0.975609756097561,
+      "recall": 1.0,
+      "f1-score": 0.9876543209876543,
+      "support": 40.0
+    },
+    "apple__healthy": {
+      "precision": 0.9666666666666667,
+      "recall": 0.9354838709677419,
+      "f1-score": 0.9508196721311475,
+      "support": 31.0
+    },
+    "apricot__blight": {
+      "precision": 1.0,
+      "recall": 0.7692307692307693,
+      "f1-score": 0.8695652173913043,
+      "support": 13.0
+    },
+    "apricot__healthy": {
+      "precision": 0.9583333333333334,
+      "recall": 0.9583333333333334,
+      "f1-score": 0.9583333333333334,
+      "support": 24.0
+    },
+    "apricot__shot_hole": {
+      "precision": 1.0,
+      "recall": 0.9354838709677419,
+      "f1-score": 0.9666666666666667,
+      "support": 31.0
+    },
+    "bean__fungal_leaf_disease": {
+      "precision": 0.9655172413793104,
+      "recall": 0.9655172413793104,
+      "f1-score": 0.9655172413793104,
+      "support": 29.0
+    },
+    "bean__healthy": {
+      "precision": 0.8421052631578947,
+      "recall": 0.9696969696969697,
+      "f1-score": 0.9014084507042254,
+      "support": 33.0
+    },
+    "bean__rust": {
+      "precision": 0.9375,
+      "recall": 0.8333333333333334,
+      "f1-score": 0.8823529411764706,
+      "support": 18.0
+    },
+    "bean__shot_hole": {
+      "precision": 0.8571428571428571,
+      "recall": 0.8,
+      "f1-score": 0.8275862068965517,
+      "support": 15.0
+    },
+    "cherry__brown_spot": {
+      "precision": 0.9210526315789473,
+      "recall": 0.9722222222222222,
+      "f1-score": 0.9459459459459459,
+      "support": 36.0
+    },
+    "cherry__healthy": {
+      "precision": 0.7777777777777778,
+      "recall": 0.7777777777777778,
+      "f1-score": 0.7777777777777778,
+      "support": 18.0
+    },
+    "cherry__leaf_scorch": {
+      "precision": 0.9761904761904762,
+      "recall": 0.9761904761904762,
+      "f1-score": 0.9761904761904762,
+      "support": 42.0
+    },
+    "cherry__purple_leaf_spot": {
+      "precision": 0.972972972972973,
+      "recall": 1.0,
+      "f1-score": 0.9863013698630136,
+      "support": 36.0
+    },
+    "cherry__shot_hole": {
+      "precision": 0.7647058823529411,
+      "recall": 0.8125,
+      "f1-score": 0.7878787878787878,
+      "support": 16.0
+    },
+    "fig__blight": {
+      "precision": 0.8387096774193549,
+      "recall": 0.9285714285714286,
+      "f1-score": 0.8813559322033898,
+      "support": 28.0
+    },
+    "fig__brown_spot": {
+      "precision": 0.875,
+      "recall": 0.875,
+      "f1-score": 0.875,
+      "support": 16.0
+    },
+    "fig__healthy": {
+      "precision": 0.9545454545454546,
+      "recall": 0.9545454545454546,
+      "f1-score": 0.9545454545454546,
+      "support": 22.0
+    },
+    "fig__rust": {
+      "precision": 0.8636363636363636,
+      "recall": 1.0,
+      "f1-score": 0.926829268292683,
+      "support": 19.0
+    },
+    "grape__anthracnose": {
+      "precision": 0.7777777777777778,
+      "recall": 0.9459459459459459,
+      "f1-score": 0.8536585365853658,
+      "support": 37.0
+    },
+    "grape__brown_spot": {
+      "precision": 0.8636363636363636,
+      "recall": 0.7916666666666666,
+      "f1-score": 0.8260869565217391,
+      "support": 24.0
+    },
+    "grape__downy_mildew": {
+      "precision": 0.8636363636363636,
+      "recall": 0.8260869565217391,
+      "f1-score": 0.8444444444444444,
+      "support": 23.0
+    },
+    "grape__healthy": {
+      "precision": 0.9811320754716981,
+      "recall": 0.9285714285714286,
+      "f1-score": 0.9541284403669725,
+      "support": 56.0
+    },
+    "grape__mites": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 19.0
+    },
+    "grape__powdery_mildew": {
+      "precision": 0.9047619047619048,
+      "recall": 0.8444444444444444,
+      "f1-score": 0.8735632183908046,
+      "support": 45.0
+    },
+    "grape__shot_hole": {
+      "precision": 0.8823529411764706,
+      "recall": 0.9375,
+      "f1-score": 0.9090909090909091,
+      "support": 32.0
+    },
+    "loquat__healthy": {
+      "precision": 0.7307692307692307,
+      "recall": 1.0,
+      "f1-score": 0.8444444444444444,
+      "support": 19.0
+    },
+    "loquat__leaf_spot": {
+      "precision": 1.0,
+      "recall": 0.7931034482758621,
+      "f1-score": 0.8846153846153846,
+      "support": 29.0
+    },
+    "maize__fungal_leaf": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 12.0
+    },
+    "maize__gray_leaf_spot": {
+      "precision": 1.0,
+      "recall": 0.7894736842105263,
+      "f1-score": 0.8823529411764706,
+      "support": 19.0
+    },
+    "maize__healthy": {
+      "precision": 0.875,
+      "recall": 1.0,
+      "f1-score": 0.9333333333333333,
+      "support": 21.0
+    },
+    "maize__holcus_leaf_spot": {
+      "precision": 0.9411764705882353,
+      "recall": 1.0,
+      "f1-score": 0.9696969696969697,
+      "support": 16.0
+    },
+    "pear__black_spot": {
+      "precision": 0.9428571428571428,
+      "recall": 0.9705882352941176,
+      "f1-score": 0.9565217391304348,
+      "support": 34.0
+    },
+    "pear__fire_blight": {
+      "precision": 0.875,
+      "recall": 1.0,
+      "f1-score": 0.9333333333333333,
+      "support": 14.0
+    },
+    "pear__healthy": {
+      "precision": 0.96,
+      "recall": 0.8571428571428571,
+      "f1-score": 0.9056603773584906,
+      "support": 28.0
+    },
+    "persimmon__brown_spot": {
+      "precision": 0.9615384615384616,
+      "recall": 1.0,
+      "f1-score": 0.9803921568627451,
+      "support": 25.0
+    },
+    "tomato__bacterial_spot": {
+      "precision": 0.8769230769230769,
+      "recall": 0.95,
+      "f1-score": 0.912,
+      "support": 60.0
+    },
+    "tomato__early_blight": {
+      "precision": 0.8125,
+      "recall": 0.8666666666666667,
+      "f1-score": 0.8387096774193549,
+      "support": 60.0
+    },
+    "tomato__fusarium_wilt": {
+      "precision": 0.9090909090909091,
+      "recall": 0.7692307692307693,
+      "f1-score": 0.8333333333333334,
+      "support": 13.0
+    },
+    "tomato__healthy": {
+      "precision": 0.8947368421052632,
+      "recall": 0.85,
+      "f1-score": 0.8717948717948718,
+      "support": 60.0
+    },
+    "tomato__late_blight": {
+      "precision": 0.96875,
+      "recall": 0.7209302325581395,
+      "f1-score": 0.8266666666666667,
+      "support": 43.0
+    },
+    "tomato__leaf_curl": {
+      "precision": 1.0,
+      "recall": 0.967741935483871,
+      "f1-score": 0.9836065573770492,
+      "support": 62.0
+    },
+    "tomato__leaf_miner": {
+      "precision": 0.8888888888888888,
+      "recall": 0.9333333333333333,
+      "f1-score": 0.9105691056910569,
+      "support": 60.0
+    },
+    "tomato__leaf_mold": {
+      "precision": 0.9344262295081968,
+      "recall": 0.95,
+      "f1-score": 0.9421487603305785,
+      "support": 60.0
+    },
+    "tomato__septoria_leaf_spot": {
+      "precision": 0.9245283018867925,
+      "recall": 0.9607843137254902,
+      "f1-score": 0.9423076923076923,
+      "support": 51.0
+    },
+    "tomato__spider_mites": {
+      "precision": 0.8461538461538461,
+      "recall": 0.5789473684210527,
+      "f1-score": 0.6875,
+      "support": 19.0
+    },
+    "tomato__verticillium_wilt": {
+      "precision": 0.8333333333333334,
+      "recall": 1.0,
+      "f1-score": 0.9090909090909091,
+      "support": 15.0
+    },
+    "walnut__anthracnose": {
+      "precision": 0.9565217391304348,
+      "recall": 0.9166666666666666,
+      "f1-score": 0.9361702127659575,
+      "support": 24.0
+    },
+    "walnut__blotch": {
+      "precision": 0.9787234042553191,
+      "recall": 0.9019607843137255,
+      "f1-score": 0.9387755102040817,
+      "support": 51.0
+    },
+    "walnut__healthy": {
+      "precision": 0.9310344827586207,
+      "recall": 1.0,
+      "f1-score": 0.9642857142857143,
+      "support": 27.0
+    },
+    "walnut__leaf_gall_mite": {
+      "precision": 0.8125,
+      "recall": 0.8666666666666667,
+      "f1-score": 0.8387096774193549,
+      "support": 15.0
+    },
+    "walnut__shot_hole": {
+      "precision": 0.9393939393939394,
+      "recall": 0.9117647058823529,
+      "f1-score": 0.9253731343283582,
+      "support": 34.0
+    }
+  },
+  "confidence_threshold": 0.76,
+  "confidence_threshold_rule": "val_acc>=0.95 (raw 0.76)",
+  "coverage_at_threshold": 0.8898678414096917,
+  "accuracy_at_threshold": 0.954031117397454
+}
