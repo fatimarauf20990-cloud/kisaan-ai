@@ -94,6 +94,18 @@ h2, h3 { font-weight: 500 !important; }
 .k-badge.uncertain { color: var(--gold); background: rgba(201,178,107,0.12); border-color: rgba(201,178,107,0.4); }
 
 /* Bars */
+.k-matches { container-type: inline-size; }
+.k-pair { display: grid; grid-template-columns: 2fr 3fr; gap: 1.5rem; }
+.k-pair + .k-pair { border-top: 1px solid #ffffff26; padding: 1rem 0; }
+.k-pair h3, .k-pair .k-bar { margin: 0; padding: 0; }
+.k-pair ul { padding-left: 1.2rem; margin: 0; line-height: 1.5; }
+.k-pair li::marker, .k-tips-title { color: var(--lime); }
+.k-tips-title { display: none; }
+@container (max-width: 540px) {
+  .k-pair { grid-template-columns: 1fr; gap: .6rem; }
+  .k-pair h3 + h3 { display: none; }
+  .k-tips-title { display: block; margin-bottom: .3rem; }
+}
 .k-bar { margin: 0.9rem 0; }
 .k-bar-head { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.92rem; margin-bottom: 0.35rem; }
 .k-bar-head span:last-child { color: var(--lime); font-weight: 600; font-variant-numeric: tabular-nums; }
@@ -201,15 +213,15 @@ def card_html(title, body, footnote=None):
             f'<div>{escape(str(body))}</div>{foot}</div></div>')
 
 
-def prevention_card_html(tips):
-    items = "".join(f"<li>{escape(tip)}</li>" for tip in tips)
-    return ('<div class="k-wrap"><div class="k-card">'
-            '<h3 style="margin-top:0">Preventive measures</h3>'
-            f'<ul style="padding-left:1.3rem;line-height:1.7;margin-bottom:0">{items}</ul></div></div>')
-
-
 def matches_card_html(title, matches):
-    """matches: iterable of (name, probability)."""
-    bars = "".join(bar_html(n, p) for n, p in matches)
-    return (f'<div class="k-wrap"><div class="k-card"><h3 style="margin-top:0">{escape(str(title))}</h3>'
-            f'{bars}</div></div>')
+    rows = []
+    for match in matches:
+        bar = bar_html(match["name"], match["probability"])
+        tips = "".join(f"<li>{escape(tip)}</li>" for tip in match["prevention"])
+        guidance = (f"<ul>{tips}</ul>" if tips else
+                    "No guidance available. Try a clearer photo of a supported crop.")
+        rows.append(f'<div class="k-pair">{bar}<div>'
+                    f'<strong class="k-tips-title">Preventive measures</strong>{guidance}</div></div>')
+    return ('<div class="k-wrap"><div class="k-card k-matches">'
+            f'<div class="k-pair"><h3>{escape(title)}</h3><h3>Preventive measures</h3></div>'
+            + "".join(rows) + "</div></div>")

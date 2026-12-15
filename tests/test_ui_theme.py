@@ -18,7 +18,7 @@ def test_dynamic_text_escaped():
     for html in (T.bar_html(evil, 0.5), T.badge_html("healthy", evil),
                  T.result_card_html(evil, "healthy", evil, crop=evil, confidence=0.9),
                  T.card_html(evil, evil, evil), T.metrics_html([(evil, evil)]),
-                 T.hero_html(evil, evil), T.matches_card_html(evil, [(evil, 0.1)])):
+                 T.hero_html(evil, evil), T.matches_card_html(evil, [dict(name=evil, probability=0.1, prevention=[evil])])):
         assert "<script>" not in html
         assert "&lt;script&gt;" in html
 

@@ -75,3 +75,14 @@ def test_model_summary(tmp_path):
 def test_crops_and_classes():
     d = H.crops_and_classes()
     assert len(d) == 12 and sum(len(v) for v in d.values()) == 52
+
+
+def test_uncertain_valid_photo_has_per_match_prevention():
+    r = PredictionResult(top_k=[("cherry__leaf_scorch", .734), ("pear__fire_blight", .213),
+                                ("loquat__leaf_spot", .033)], is_confident=False, threshold=.76)
+    out = H.format_result(r)
+    assert out["label"] is None and out["message"]
+    tips = [m["prevention"] for m in out["top3"]]
+    assert len(set(tips)) == 3 and all(tips)
+    r.problems = ["uniform image"]
+    assert not any(m["prevention"] for m in H.format_result(r)["top3"])

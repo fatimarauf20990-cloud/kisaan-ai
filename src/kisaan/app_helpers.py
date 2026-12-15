@@ -98,7 +98,8 @@ def format_result(result, disease_info=None):
     for cid, p in result.top_k:
         info = ID_TO_INFO.get(cid)
         top.append({"class_id": cid, "name": info.display_name if info else cid,
-                    "probability": float(p)})
+                    "probability": float(p),
+                    "prevention": prevention_tips(info.condition) if info and not result.problems else ()})
     out = {"confident": bool(result.is_confident), "threshold": result.threshold,
            "problems": list(result.problems), "top3": top, "message": None, "prevention": (),
            "label": None, "crop": None, "is_healthy": None, "confidence": None, "info": None}
@@ -106,7 +107,7 @@ def format_result(result, disease_info=None):
         best = top[0]
         info = ID_TO_INFO.get(best["class_id"])
         out.update(label=best["name"], confidence=best["probability"],
-                   prevention=prevention_tips(info.condition) if info else (),
+                   prevention=best["prevention"],
                    crop=info.crop if info else None, is_healthy=info.is_healthy if info else None,
                    info=disease_info.get(best["class_id"]))
     else:
