@@ -16,7 +16,7 @@ and [UC IPM](https://ipm.ucanr.edu/home-and-landscape/spider-mites/).
 2. Double-click `run_kisaan.bat`.
 3. The first run creates a `.venv` and installs the packages (needs Python 3.10-3.14 and an internet connection; it
    can take 5-10 minutes). Later runs start in seconds.
-4. The app opens in your browser automatically (usually http://localhost:8501). Close the window to stop it.
+4. The app opens in Google Chrome (usually http://127.0.0.1:8501). If Chrome is unavailable, the default browser opens instead. Keep the launcher window open while using the app. Close it to stop the server.
 
 ## Results
 

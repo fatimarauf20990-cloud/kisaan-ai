@@ -113,20 +113,20 @@ if not defined PORT (
   echo No free port found between 8501 and 8510.
   goto fail
 )
-set "URL=http://localhost:%PORT%"
+set "URL=http://127.0.0.1:%PORT%"
 
 rem ---- 6. Open the browser once the server is up -----------------------
-start "" /b powershell -NoProfile -WindowStyle Hidden -Command "for($i=0;$i -lt 120;$i++){try{$r=Invoke-WebRequest -UseBasicParsing -Uri '%URL%/_stcore/health' -TimeoutSec 2;if($r.StatusCode -eq 200){Start-Process '%URL%';break}}catch{};Start-Sleep -Seconds 1}"
+start "" /min powershell -NoProfile -WindowStyle Hidden -Command "for($i=0;$i -lt 120;$i++){try{$r=Invoke-WebRequest -UseBasicParsing -Uri '%URL%/_stcore/health' -TimeoutSec 2;if($r.StatusCode -eq 200){try{Start-Process -FilePath 'chrome.exe' -ArgumentList '%URL%' -ErrorAction Stop}catch{Start-Process '%URL%'};break}}catch{};Start-Sleep -Seconds 1}"
 
 echo.
 echo ==========================================
 echo   Starting Kisaan AI at %URL%
-echo   Your browser will open automatically.
+echo   Opening Google Chrome, or your default browser if Chrome is unavailable.
 echo   Close this window to stop the app.
 echo ==========================================
 echo.
 set "PYTHONPATH=%CD%\src"
-"%VPY%" -m streamlit run "app\streamlit_app.py" --server.port %PORT% --server.headless true --browser.gatherUsageStats false
+"%VPY%" -m streamlit run "app\streamlit_app.py" --server.address 127.0.0.1 --server.port %PORT% --server.headless true --browser.gatherUsageStats false
 if errorlevel 1 goto fail
 pause
 exit /b 0
