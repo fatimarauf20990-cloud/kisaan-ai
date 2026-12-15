@@ -89,14 +89,13 @@ if source is not None:
         kind = "healthy" if res["is_healthy"] else "diseased"
         st.markdown(T.result_card_html(res["label"], kind, badge, res["crop"], res["confidence"]),
                     unsafe_allow_html=True)
+        if res["prevention"]:
+            st.markdown(T.prevention_card_html(res["prevention"]), unsafe_allow_html=True)
         title = "Top 3"
     else:
         st.warning(res["message"])
         title = "Possible matches"
     st.markdown(T.matches_card_html(title, [(t["name"], t["probability"]) for t in res["top3"]]),
                 unsafe_allow_html=True)
-    if res["confident"] and res["info"]:
-        st.markdown(T.card_html("General information (not a diagnosis)", res["info"]["summary"],
-                                f"Type: {res['info']['type']}"), unsafe_allow_html=True)
 
 footer()

@@ -4,6 +4,12 @@ Crop-leaf disease classifier for 52 classes (12 crops, healthy and diseased) fro
 with a Streamlit app. NUST BS AI course project.
 Authors: Muhammad Hassan, Fatima Rauf.
 
+After an upload or camera capture, confident predictions show three general preventive measures
+below the result. Similar conditions share guidance. Uncertain predictions show possible matches
+without preventive advice. These tips are not a diagnosis or a treatment plan.
+References include [University of Minnesota Extension](https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/yard-and-garden-problems/preventing-plant-diseases-in-the-garden)
+and [UC IPM](https://ipm.ucanr.edu/home-and-landscape/spider-mites/).
+
 ## Quick start (Windows)
 
 1. Download or clone this repository (with the trained models in `outputs/models/`).

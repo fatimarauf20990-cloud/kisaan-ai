@@ -201,6 +201,13 @@ def card_html(title, body, footnote=None):
             f'<div>{escape(str(body))}</div>{foot}</div></div>')
 
 
+def prevention_card_html(tips):
+    items = "".join(f"<li>{escape(tip)}</li>" for tip in tips)
+    return ('<div class="k-wrap"><div class="k-card">'
+            '<h3 style="margin-top:0">Preventive measures</h3>'
+            f'<ul style="padding-left:1.3rem;line-height:1.7;margin-bottom:0">{items}</ul></div></div>')
+
+
 def matches_card_html(title, matches):
     """matches: iterable of (name, probability)."""
     bars = "".join(bar_html(n, p) for n, p in matches)

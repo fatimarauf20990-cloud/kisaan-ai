@@ -66,6 +66,31 @@ def crops_and_classes():
     return out
 
 
+def prevention_tips(condition):
+    """General prevention only, selected from the predicted class metadata."""
+    clean = "Clean tools before moving between plants."
+    inspect = "Check both sides of leaves regularly for new spots or pests."
+    stock = "Start with healthy planting material from a trusted supplier."
+    if condition == "healthy":
+        return inspect, clean, "Leave enough space for air to move between plants."
+    if condition == "spider_mites":
+        return ("Check leaf undersides for mites and fine webbing.",
+                "Water according to the crop's needs to avoid drought stress.",
+                "Keep dust down around plants and protect beneficial insects.")
+    if condition in {"mites", "leaf_gall_mite", "leaf_miner", "leaf_curl"}:
+        return stock, "Inspect new plants for pests before placing them near other crops.", inspect
+    if condition in {"fusarium_wilt", "verticillium_wilt"}:
+        return (stock, "Clean soil off tools and footwear before entering another plot.",
+                "Ask a local extension adviser about resistant tomato varieties.")
+    if condition == "leaf_scorch":
+        return ("Check soil moisture regularly, especially during hot weather.",
+                "Adjust watering to the tree's needs and avoid waterlogged soil.", inspect)
+    if condition == "fire_blight":
+        return stock, clean, "Ask a local extension adviser about resistant pear varieties."
+    return ("Water near the roots to limit splashing onto leaves.",
+            "Leave enough space for air to circulate through the foliage.", clean)
+
+
 def format_result(result, disease_info=None):
     """PredictionResult -> plain dict for the UI. No single label is given when not confident."""
     disease_info = disease_info if disease_info is not None else load_disease_info()
@@ -75,12 +100,13 @@ def format_result(result, disease_info=None):
         top.append({"class_id": cid, "name": info.display_name if info else cid,
                     "probability": float(p)})
     out = {"confident": bool(result.is_confident), "threshold": result.threshold,
-           "problems": list(result.problems), "top3": top, "message": None,
+           "problems": list(result.problems), "top3": top, "message": None, "prevention": (),
            "label": None, "crop": None, "is_healthy": None, "confidence": None, "info": None}
     if result.is_confident and top:
         best = top[0]
         info = ID_TO_INFO.get(best["class_id"])
         out.update(label=best["name"], confidence=best["probability"],
+                   prevention=prevention_tips(info.condition) if info else (),
                    crop=info.crop if info else None, is_healthy=info.is_healthy if info else None,
                    info=disease_info.get(best["class_id"]))
     else:
